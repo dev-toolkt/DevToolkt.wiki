@@ -69,7 +69,7 @@ Provided functionality:
 - Getting an element value (given a handle)
 - Removing an element (given a handle)
 - Swapping two neighbours in the order (given their handles)
-- Iteration in the given order
+- Iteration (in the current order)
   - E.g., any commutative or non-commutative operation on the whole bag (sum, difference, concatenation...)
 
 Implementation techniques:
@@ -92,4 +92,106 @@ Implementation techniques: ?
 
 Known implementations: ?
 
+### Unordered Set
 
+![Unordered Set](https://github.com/user-attachments/assets/d42380c3-4e5a-4792-9a83-d3b4cf2a54d6)
+
+There's no inherent order of elements. There is a requirement for the elements to be tangible. Duplicates are not allowed. Handles are provided optionally.
+
+Provided functionality:
+
+- Adding an element
+- Removing an element given a value
+- Checking if a value is the collection's element
+- Iteration (without any guarantees regarding the order, even its stability)
+
+Provided optional functionality:
+
+- Getting an element value (in exchange for a handle)
+- Removing an element (given a handle)
+
+Implementation techniques:
+
+- A balanced ordered binary tree (using an arbitrary yet deterministic order) 
+- A hash table
+- An array (for small sets)
+
+Known implementations:
+
+- [TreeSet (Java)](https://docs.oracle.com/javase/8/docs/api/java/util/TreeSet.html) and similar classes in other programming languages
+  - Although it also "gives" you an order, you can ignore it
+- [HashSet (Java)](https://docs.oracle.com/javase/8/docs/api/java/util/HashSet.html) and similar classes in other programming languages
+
+### Naturally Ordered Set
+
+![Naturally Ordered Set](https://github.com/user-attachments/assets/281196cb-e1b2-4bbf-a984-da8d0bacd1a1)
+
+There is an inherent order to the elements. There is a requirement for the elements to be tangible. Duplicates are not allowed. Handles are provided optionally.
+
+Provided functionality:
+
+- Adding an element
+- Removing an element given a value
+- Checking if a value is the collection's element
+- Iteration (in the natural order)
+
+Provided optional functionality:
+
+- Getting an element value (in exchange for a handle)
+- Removing an element (given a handle)
+
+Implementation techniques:
+
+- A balanced ordered binary tree (using the natural order)
+
+Known implementations:
+
+- [TreeSet (Java)](https://docs.oracle.com/javase/8/docs/api/java/util/TreeSet.html) and similar classes in other programming languages
+  - Although it also "gives" you an order, you can ignore it
+
+#### Naturally Ordered Set (with order statistic)
+
+The semantics are the same, but in addition, these operations are provided:
+
+- Lookup for a handle to the i-th element in the order
+- Lookup for the element's index in the order (given a handle)
+
+Implementation techniques:
+
+- [Order statistic tree](https://en.wikipedia.org/wiki/Order_statistic_tree)
+
+Known implementations: ?
+
+### Manually Ordered Set
+
+![Manually Ordered Set](https://github.com/user-attachments/assets/4650c171-ac54-46c4-bb22-4c6b64a5183d)
+
+There is a requirement for the elements to be tangible. Duplicates are not allowed. Handles are provided optionally. The elements are _given_ an order. That order can be changed.
+
+Provided functionality:
+
+- Adding an element
+- Removing an element given a value
+- Checking if a value is the collection's element
+- Swapping two neighbours in the order (given their values or handles)
+- Iteration (in the current order)
+
+Provided optional functionality:
+
+- Getting an element value (in exchange for a handle)
+- Removing an element (given a handle)
+
+Implementation techniques: ?
+
+Known implementations: ?
+
+#### Manually Ordered Set (with order statistic)
+
+The semantics are the same, but in addition, these operations are provided:
+
+- Lookup for a handle to the i-th element in the order
+- Lookup for the element's index in the order (given a handle)
+
+Implementation techniques: ?
+
+Known implementations: ?
