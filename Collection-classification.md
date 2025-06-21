@@ -149,7 +149,6 @@ Implementation techniques:
 Known implementations:
 
 - [TreeSet (Java)](https://docs.oracle.com/javase/8/docs/api/java/util/TreeSet.html) and similar classes in other programming languages
-  - Although it also "gives" you an order, you can ignore it
 
 #### Naturally Ordered Set (with order statistic)
 
