@@ -88,7 +88,9 @@ The semantics are the same, but in addition, these operations are provided:
 - Lookup for a handle to the i-th element in the order
 - Lookup for the element's index in the order (given a handle)
 
-Implementation techniques: ?
+Implementation techniques:
+
+- [Order statistic tree](https://en.wikipedia.org/wiki/Order_statistic_tree) (but in variant that's **not a binary search tree**, using the _given_ order)
 
 Known implementations: ?
 
@@ -192,6 +194,8 @@ The semantics are the same, but in addition, these operations are provided:
 - Lookup for a handle to the i-th element in the order
 - Lookup for the element's index in the order (given a handle)
 
-Implementation techniques: ?
+Implementation techniques:
+
+Likely a combination of techniques used for implementing an unordered set and an ordered bag (?)
 
 Known implementations: ?
