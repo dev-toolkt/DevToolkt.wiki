@@ -1,4 +1,4 @@
-This is an opinionated classification of [collections](https://en.wikipedia.org/wiki/Collection_(abstract_data_type)).
+This is an opinionated classification of [collections](https://en.wikipedia.org/wiki/Collection_(abstract_data_type)), focusing on the concept of [order](https://en.wikipedia.org/wiki/Order_(mathematics)).
 
 ## Used terms
 
@@ -38,6 +38,8 @@ Handles allow storing non-tangible types in collections, but they can also be us
 
 There's no inherent order of elements. There is no requirement for the elements to be tangible. Duplicates are allowed (this can be considered a consequence of allowing non-tangible types). Handles are provided.
 
+Unordered Bag is similar to a multiset (e.g., [MultiSet (Apache Commons)](https://commons.apache.org/proper/commons-collections/apidocs/org/apache/commons/collections4/MultiSet.html), [`std::multiset`](https://en.cppreference.com/w/cpp/container/multiset.html)), but it doesn't require tangibility (in consequence, it doesn't provide operations like "get the number of occurenses of _x_ in the bag"). 
+
 Provided functionality:
 
 - Adding an element (in exchange for a handle)
@@ -54,8 +56,9 @@ Implementation techniques:
 
 Known implementations:
 
-- [LinkedList (Java)](https://docs.oracle.com/javase/8/docs/api/java/util/LinkedList.html) and similar classes in other programming languages
-  - Although it also "gives" you an order, you can ignore it
+- [`std:list`](https://en.cppreference.com/w/cpp/container/list.html)
+  - It provides stable handles
+- [LinkedList (Java)](https://docs.oracle.com/javase/8/docs/api/java/util/LinkedList.html) is similar, but doesn't provide stable handles
 
 ### Manually Ordered Bag
 
@@ -79,7 +82,9 @@ Implementation techniques:
 
 Known implementations:
 
-- [LinkedList (Java)](https://docs.oracle.com/javase/8/docs/api/java/util/LinkedList.html) and similar classes in other programming languages
+- [`std:list`](https://en.cppreference.com/w/cpp/container/list.html)
+  - It provides stable handles
+- [LinkedList (Java)](https://docs.oracle.com/javase/8/docs/api/java/util/LinkedList.html) is similar, but doesn't provide stable handles
 
 #### Manually Ordered Bag (with order statistic)
 
