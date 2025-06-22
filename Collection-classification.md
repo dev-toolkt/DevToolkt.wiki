@@ -182,7 +182,10 @@ Provided optional functionality:
 - Getting an element value (in exchange for a handle)
 - Removing an element (given a handle)
 
-Implementation techniques: ?
+Implementation techniques:
+
+- A manually ordered bag (e.g. a linked list) combined with a map in the form [element -> bag handle] to guarantee uniqueness
+  - Possibly there's no more efficient solution
 
 Known implementations: ?
 
@@ -195,6 +198,7 @@ The semantics are the same, but in addition, these operations are provided:
 
 Implementation techniques:
 
-Likely a combination of techniques used for implementing an unordered set and an ordered bag (?)
+- A manually ordered bag with order statistic (order statistic tree) combined with a map in the form [element -> bag handle] to guarantee uniqueness
+  - Possibly there's no more efficient solution
 
 Known implementations: ?
